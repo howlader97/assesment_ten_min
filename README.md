@@ -57,7 +57,6 @@ A single-screen student notice board built with Flutter, Riverpod (`riverpod_ann
 - **With More Time**:
   - Add widget & golden tests for every state (Loading, Empty, Error, Expanded, Rollback, Dark/Bangla).
   - Add search bar, date grouping headers, and FCM push notification deep-linking.
-  - Add an interactive screen-recording / screenshot script for CI.
 
 ## AI Usage Log
 
