@@ -49,10 +49,6 @@ abstract class NoticesState with _$NoticesState {
         return notices
             .where((n) => n.category == NoticeCategory.classes)
             .toList();
-      case NoticeFilter.general:
-        return notices
-            .where((n) => n.category == NoticeCategory.general)
-            .toList();
     }
   }
 }

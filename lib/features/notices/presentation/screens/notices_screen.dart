@@ -284,8 +284,6 @@ class _FilterChipsBar extends StatelessWidget {
         return 'filter_exams'.tr();
       case NoticeFilter.classes:
         return 'filter_classes'.tr();
-      case NoticeFilter.general:
-        return 'filter_general'.tr();
     }
   }
 

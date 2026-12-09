@@ -19,7 +19,7 @@ enum NoticeCategory {
   }
 }
 
-enum NoticeFilter { all, unread, exams, classes, general }
+enum NoticeFilter { all, unread, exams, classes }
 
 @freezed
 abstract class Notice with _$Notice {
