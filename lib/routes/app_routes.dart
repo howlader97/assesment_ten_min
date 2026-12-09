@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod_template/error_handling_screen/not_found_screen/not_found_screen.dart';
-import 'package:flutter_riverpod_template/features/notices/presentation/screens/notices_screen.dart';
-import 'package:flutter_riverpod_template/routes/app_routes_key.dart';
-import 'package:flutter_riverpod_template/utils/app_log.dart';
+import 'package:ten_min/error_handling_screen/not_found_screen/not_found_screen.dart';
+import 'package:ten_min/features/notices/presentation/screens/notices_screen.dart';
+import 'package:ten_min/routes/app_routes_key.dart';
+import 'package:ten_min/utils/app_log.dart';
 import 'package:go_router/go_router.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();

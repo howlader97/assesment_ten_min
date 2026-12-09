@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod_template/features/notices/domain/repositories/notices_repository.dart';
-import 'package:flutter_riverpod_template/features/notices/presentation/providers/notices_controller.dart';
-import 'package:flutter_riverpod_template/features/notices/presentation/theme/notice_theme.dart';
-import 'package:flutter_riverpod_template/utils/app_theme.dart';
+import 'package:ten_min/features/notices/domain/repositories/notices_repository.dart';
+import 'package:ten_min/features/notices/presentation/providers/notices_controller.dart';
+import 'package:ten_min/features/notices/presentation/theme/notice_theme.dart';
+import 'package:ten_min/utils/app_theme.dart';
 
 class NoticesDebugSheet extends ConsumerWidget {
   const NoticesDebugSheet({super.key});

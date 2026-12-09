@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod_template/utils/app_log.dart';
+import 'package:ten_min/utils/app_log.dart';
 
 class AppApiUrl {
   AppApiUrl._privateConstructor();

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod_template/constant/app_colors.dart';
-import 'package:flutter_riverpod_template/constant/app_constant.dart';
-import 'package:flutter_riverpod_template/features/notices/presentation/theme/notice_theme.dart';
+import 'package:ten_min/constant/app_colors.dart';
+import 'package:ten_min/constant/app_constant.dart';
+import 'package:ten_min/features/notices/presentation/theme/notice_theme.dart';
 
 class AppThemeConfiguration {
   ////////////// constructor

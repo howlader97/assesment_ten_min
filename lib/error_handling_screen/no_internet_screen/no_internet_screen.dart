@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod_template/routes/app_routes.dart';
-import 'package:flutter_riverpod_template/routes/app_routes_key.dart';
-import 'package:flutter_riverpod_template/utils/app_size.dart';
-import 'package:flutter_riverpod_template/utils/gap.dart';
-import 'package:flutter_riverpod_template/widgets/app_image/app_image.dart';
-import 'package:flutter_riverpod_template/widgets/buttons/app_button.dart';
-import 'package:flutter_riverpod_template/widgets/texts/app_text.dart';
+import 'package:ten_min/routes/app_routes.dart';
+import 'package:ten_min/routes/app_routes_key.dart';
+import 'package:ten_min/utils/app_size.dart';
+import 'package:ten_min/utils/gap.dart';
+import 'package:ten_min/widgets/app_image/app_image.dart';
+import 'package:ten_min/widgets/buttons/app_button.dart';
+import 'package:ten_min/widgets/texts/app_text.dart';
 
 class NoInternetScreen extends StatelessWidget {
   const NoInternetScreen({super.key});

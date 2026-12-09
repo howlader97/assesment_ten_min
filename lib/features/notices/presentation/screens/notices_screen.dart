@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod_template/features/notices/domain/entities/notice.dart';
-import 'package:flutter_riverpod_template/features/notices/presentation/providers/notices_controller.dart';
-import 'package:flutter_riverpod_template/features/notices/presentation/theme/notice_theme.dart';
-import 'package:flutter_riverpod_template/features/notices/presentation/widgets/notice_card.dart';
-import 'package:flutter_riverpod_template/features/notices/presentation/widgets/notice_states.dart';
-import 'package:flutter_riverpod_template/features/notices/presentation/widgets/notices_debug_sheet.dart';
+import 'package:ten_min/features/notices/domain/entities/notice.dart';
+import 'package:ten_min/features/notices/presentation/providers/notices_controller.dart';
+import 'package:ten_min/features/notices/presentation/theme/notice_theme.dart';
+import 'package:ten_min/features/notices/presentation/widgets/notice_card.dart';
+import 'package:ten_min/features/notices/presentation/widgets/notice_states.dart';
+import 'package:ten_min/features/notices/presentation/widgets/notices_debug_sheet.dart';
 
 class NoticesScreen extends ConsumerWidget {
   const NoticesScreen({super.key});

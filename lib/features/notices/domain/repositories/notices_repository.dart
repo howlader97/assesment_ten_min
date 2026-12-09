@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod_template/features/notices/domain/entities/notice.dart';
+import 'package:ten_min/features/notices/domain/entities/notice.dart';
 
 class NoticeRepositoryException implements Exception {
   final String message;

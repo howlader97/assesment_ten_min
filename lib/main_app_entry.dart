@@ -1,15 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod_template/error_handling_screen/error_screen/error_screen.dart';
-import 'package:flutter_riverpod_template/features/notices/data/datasources/notices_mock_api.dart';
-import 'package:flutter_riverpod_template/features/notices/data/repositories/notices_repository_impl.dart';
-import 'package:flutter_riverpod_template/features/notices/domain/repositories/notices_repository.dart';
-import 'package:flutter_riverpod_template/routes/app_routes.dart';
-import 'package:flutter_riverpod_template/utils/app_size.dart';
-import 'package:flutter_riverpod_template/utils/app_theme.dart';
-import 'package:flutter_riverpod_template/utils/app_theme_configuration.dart';
-import 'package:flutter_riverpod_template/utils/observer/logger_ob_server.dart';
+import 'package:ten_min/error_handling_screen/error_screen/error_screen.dart';
+import 'package:ten_min/features/notices/data/datasources/notices_mock_api.dart';
+import 'package:ten_min/features/notices/data/repositories/notices_repository_impl.dart';
+import 'package:ten_min/features/notices/domain/repositories/notices_repository.dart';
+import 'package:ten_min/routes/app_routes.dart';
+import 'package:ten_min/utils/app_size.dart';
+import 'package:ten_min/utils/app_theme.dart';
+import 'package:ten_min/utils/app_theme_configuration.dart';
+import 'package:ten_min/utils/observer/logger_ob_server.dart';
 
 final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey =
     GlobalKey<ScaffoldMessengerState>();

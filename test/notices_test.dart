@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod_template/features/notices/data/datasources/notices_mock_api.dart';
-import 'package:flutter_riverpod_template/features/notices/data/repositories/notices_repository_impl.dart';
-import 'package:flutter_riverpod_template/features/notices/domain/entities/notice.dart';
-import 'package:flutter_riverpod_template/features/notices/domain/repositories/notices_repository.dart';
-import 'package:flutter_riverpod_template/features/notices/presentation/providers/notices_controller.dart';
+import 'package:ten_min/features/notices/data/datasources/notices_mock_api.dart';
+import 'package:ten_min/features/notices/data/repositories/notices_repository_impl.dart';
+import 'package:ten_min/features/notices/domain/entities/notice.dart';
+import 'package:ten_min/features/notices/domain/repositories/notices_repository.dart';
+import 'package:ten_min/features/notices/presentation/providers/notices_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

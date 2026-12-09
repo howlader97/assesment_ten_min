@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod_template/features/notices/domain/repositories/notices_repository.dart';
+import 'package:ten_min/features/notices/domain/repositories/notices_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 typedef JsonAssetLoader = Future<String> Function(String path);

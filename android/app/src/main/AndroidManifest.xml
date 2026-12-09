@@ -10,7 +10,7 @@
 
 
     <application
-        android:label="flutter_riverpod"
+        android:label="10min"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

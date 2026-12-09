@@ -1,5 +1,5 @@
-import 'package:flutter_riverpod_template/features/notices/domain/entities/notice.dart';
-import 'package:flutter_riverpod_template/features/notices/domain/repositories/notices_repository.dart';
+import 'package:ten_min/features/notices/domain/entities/notice.dart';
+import 'package:ten_min/features/notices/domain/repositories/notices_repository.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

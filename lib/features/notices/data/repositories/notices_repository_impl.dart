@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_riverpod_template/features/notices/data/datasources/notices_mock_api.dart';
-import 'package:flutter_riverpod_template/features/notices/data/models/notice_dto.dart';
-import 'package:flutter_riverpod_template/features/notices/domain/entities/notice.dart';
-import 'package:flutter_riverpod_template/features/notices/domain/repositories/notices_repository.dart';
+import 'package:ten_min/features/notices/data/datasources/notices_mock_api.dart';
+import 'package:ten_min/features/notices/data/models/notice_dto.dart';
+import 'package:ten_min/features/notices/domain/entities/notice.dart';
+import 'package:ten_min/features/notices/domain/repositories/notices_repository.dart';
 
 class NoticesRepositoryImpl implements NoticesRepository {
   final NoticesMockApi _api;
