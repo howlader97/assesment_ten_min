@@ -1,11 +1,13 @@
 import 'dart:convert';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod_template/features/notices/domain/repositories/notices_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 typedef JsonAssetLoader = Future<String> Function(String path);
+typedef ConnectivityChecker = Future<bool> Function();
 
 class NoticesMockApi {
   static const String _assetPath = 'assets/data/notices.json';
@@ -17,6 +19,7 @@ class NoticesMockApi {
   final void Function() _consumeSaveFailure;
   final JsonAssetLoader _assetLoader;
   final Future<SharedPreferences> Function() _prefsProvider;
+  final ConnectivityChecker _isOnline;
 
   List<Map<String, dynamic>>? _cachedBaseNotices;
 
@@ -26,16 +29,23 @@ class NoticesMockApi {
     required void Function() consumeSaveFailure,
     JsonAssetLoader? assetLoader,
     Future<SharedPreferences> Function()? prefsProvider,
+    ConnectivityChecker? connectivityChecker,
     Dio? dioInstance,
   }) : _readDebugSettings = readDebugSettings,
        _consumeLoadFailure = consumeLoadFailure,
        _consumeSaveFailure = consumeSaveFailure,
        _assetLoader = assetLoader ?? rootBundle.loadString,
        _prefsProvider = prefsProvider ?? SharedPreferences.getInstance,
+       _isOnline = connectivityChecker ?? _defaultConnectivityCheck,
        dio =
            dioInstance ??
            Dio(BaseOptions(baseUrl: 'https://mock.notice101.local')) {
     dio.interceptors.add(_MockNoticesInterceptor(this));
+  }
+
+  static Future<bool> _defaultConnectivityCheck() async {
+    final results = await Connectivity().checkConnectivity();
+    return results.any((r) => r != ConnectivityResult.none);
   }
 
   Future<List<Map<String, dynamic>>> _loadNoticesWithOverrides() async {
@@ -113,12 +123,14 @@ class NoticesMockApi {
     final path = options.path;
 
     if (options.method == 'GET' && path == '/notices') {
-      if (debug.failNextLoadOnce) {
-        _consumeLoadFailure();
+      if (debug.failNextLoadOnce || !await _isOnline()) {
+        if (debug.failNextLoadOnce) {
+          _consumeLoadFailure();
+        }
         throw DioException(
           requestOptions: options,
           type: DioExceptionType.connectionError,
-          message: 'Simulated load failure',
+          message: 'No internet connection or simulated load failure',
         );
       }
 

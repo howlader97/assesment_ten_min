@@ -57,6 +57,7 @@ ProviderContainer _createContainer() {
               .read(noticesDebugSettingsProvider.notifier)
               .setFailNextSaveOnce(false),
           assetLoader: (_) async => _sampleNoticesJson,
+          connectivityChecker: () async => true,
         );
         return NoticesRepositoryImpl(api);
       }),

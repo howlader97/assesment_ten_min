@@ -19,7 +19,7 @@ class NoticesDebugSettings {
     this.failNextLoadOnce = false,
     this.failNextSaveOnce = false,
     this.simulateEmpty = false,
-    this.useFiveSecondDelay = false,
+    this.useFiveSecondDelay = true,
   });
 
   NoticesDebugSettings copyWith({
