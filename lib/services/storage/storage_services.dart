@@ -7,14 +7,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class StorageServices {
   StorageServices._privateConstructor();
-  static final StorageServices _instance = StorageServices._privateConstructor();
+  static final StorageServices _instance =
+      StorageServices._privateConstructor();
   static StorageServices get instance => _instance;
 
   ////////////// storage initial
   // Secure storage (Keychain / Keystore)
   static const _secure = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true, resetOnError: true),
-    iOptions: IOSOptions(accessibility: KeychainAccessibility.unlocked_this_device),
+    aOptions: AndroidOptions(
+      encryptedSharedPreferences: true,
+      resetOnError: true,
+    ),
+    iOptions: IOSOptions(
+      accessibility: KeychainAccessibility.unlocked_this_device,
+    ),
   );
 
   //  Non-sensitive preferences
@@ -51,7 +57,10 @@ class StorageServices {
   /////////////////// user login data store
   Future<void> setLogDedData(Map<String, String> data) async {
     try {
-      await _secure.write(key: StorageKey.instance.loginDataStore, value: jsonEncode(data));
+      await _secure.write(
+        key: StorageKey.instance.loginDataStore,
+        value: jsonEncode(data),
+      );
     } catch (e) {
       errorLog("setLogDedData data", e);
     }
@@ -71,7 +80,8 @@ class StorageServices {
   //////////// app role
   Future<String> getAppRoll() async {
     try {
-      return await _secure.read(key: StorageKey.instance.appUserRollData) ?? 'user';
+      return await _secure.read(key: StorageKey.instance.appUserRollData) ??
+          'user';
     } catch (e) {
       errorLog('getAppRoll', e);
       return 'user';
@@ -122,7 +132,7 @@ class StorageServices {
   //////////// dark mode
   Future<bool> isDarkMode() async {
     final pref = await _pref;
-    return pref.getBool(StorageKey.instance.isDarkMode) ?? true;
+    return pref.getBool(StorageKey.instance.isDarkMode) ?? false;
   }
 
   Future<void> setDarkMode(bool value) async {

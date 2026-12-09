@@ -11,7 +11,7 @@ class AppThemeConfiguration {
   static AppThemeConfiguration get instance => _instance;
 
   ThemeData lightThemeData = ThemeData.light(useMaterial3: true).copyWith(
-    scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+    scaffoldBackgroundColor: const Color(0xFFFFFFFF),
     dividerColor: AppColors.instance.transparent,
     primaryColor: NoticeThemeTokens.light.primaryTeal,
     primaryColorLight: NoticeThemeTokens.light.softTeal,

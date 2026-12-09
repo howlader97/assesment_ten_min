@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod_template/features/notices/domain/entities/notice.dart';
-import 'package:flutter_riverpod_template/features/notices/domain/repositories/notices_repository.dart';
 import 'package:flutter_riverpod_template/features/notices/presentation/providers/notices_controller.dart';
 import 'package:flutter_riverpod_template/features/notices/presentation/theme/notice_theme.dart';
 import 'package:flutter_riverpod_template/features/notices/presentation/widgets/notice_card.dart';
@@ -86,7 +85,6 @@ class NoticesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tokens = context.noticeTheme;
     final asyncNotices = ref.watch(noticesControllerProvider);
-    final debugSettings = ref.watch(noticesDebugSettingsProvider);
 
     ref.listen<AsyncValue<NoticesState>>(noticesControllerProvider, (
       previous,
@@ -100,8 +98,6 @@ class NoticesScreen extends ConsumerWidget {
 
     final stateData = asyncNotices.asData?.value;
     final unreadCount = stateData?.unreadCount ?? 0;
-    final hasArmedFailure =
-        debugSettings.failNextLoadOnce || debugSettings.failNextSaveOnce;
 
     return Scaffold(
       body: SafeArea(
@@ -112,16 +108,27 @@ class NoticesScreen extends ConsumerWidget {
               padding: EdgeInsets.fromLTRB(
                 tokens.spaceMd,
                 tokens.spaceMd,
-                tokens.spaceSm,
+                tokens.spaceMd,
                 tokens.spaceSm,
               ),
               child: Row(
                 children: [
-                  Text(
-                    'notices_title'.tr(),
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      color: tokens.deepText,
-                      fontWeight: FontWeight.w700,
+                  GestureDetector(
+                    onLongPress: () {
+                      showModalBottomSheet<void>(
+                        context: context,
+                        showDragHandle: false,
+                        isScrollControlled: true,
+                        builder: (_) => const NoticesDebugSheet(),
+                      );
+                    },
+                    child: Text(
+                      'notices_title'.tr(),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            color: tokens.deepText,
+                            fontWeight: FontWeight.w700,
+                          ),
                     ),
                   ),
                   if (unreadCount > 0) ...[
@@ -163,36 +170,6 @@ class NoticesScreen extends ConsumerWidget {
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),
-                  IconButton(
-                    tooltip: 'debug_title'.tr(),
-                    onPressed: () {
-                      showModalBottomSheet<void>(
-                        context: context,
-                        showDragHandle: false,
-                        isScrollControlled: true,
-                        builder: (_) => const NoticesDebugSheet(),
-                      );
-                    },
-                    icon: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        Icon(Icons.tune_rounded, color: tokens.mutedText),
-                        if (hasArmedFailure)
-                          Positioned(
-                            right: -2,
-                            top: -2,
-                            child: Container(
-                              width: 8,
-                              height: 8,
-                              decoration: BoxDecoration(
-                                color: tokens.errorCoral,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
                 ],
               ),
             ),
